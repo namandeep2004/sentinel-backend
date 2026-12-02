@@ -1,7 +1,11 @@
+
 package com.sentinelai.company.controller;
 
-import com.sentinelai.company.entity.Company;
+import com.sentinelai.company.dto.CompanyRequest;
+import com.sentinelai.company.dto.CompanyResponse;
 import com.sentinelai.company.service.CompanyService;
+
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,78 +24,80 @@ public class CompanyController {
         this.companyService = companyService;
     }
 
-    //create company
+    // Create a new company
     @PostMapping
-    public ResponseEntity<Company> createCompany(@RequestBody Company company){
-        Company savedCompany = companyService.createCompany(company);
+    public ResponseEntity<CompanyResponse> createCompany(
+            @Valid @RequestBody CompanyRequest request) {
+
+        CompanyResponse savedCompany =
+                companyService.createCompany(request);
+
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(savedCompany);
     }
 
-    // 2. Get all companies
+    // Get all companies
     @GetMapping
-    public ResponseEntity<List<Company>> getAllCompanies() {
+    public ResponseEntity<List<CompanyResponse>> getAllCompanies() {
 
-        List<Company> companies = companyService.getAllCompanies();
-
-        return ResponseEntity.ok(companies);
+        return ResponseEntity.ok(
+                companyService.getAllCompanies()
+        );
     }
-    // 3. Get company by ID
+
+    // Get company by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Company> getCompanyById(
+    public ResponseEntity<CompanyResponse> getCompanyById(
             @PathVariable UUID id) {
 
-        Company company = companyService.getCompanyById(id);
-
-        return ResponseEntity.ok(company);
+        return ResponseEntity.ok(
+                companyService.getCompanyById(id)
+        );
     }
 
-    // 4. Search companies by name
+    // Search companies by name
     @GetMapping("/search")
-    public ResponseEntity<List<Company>> searchCompanies(
+    public ResponseEntity<List<CompanyResponse>> searchCompanies(
             @RequestParam String q) {
 
-        List<Company> companies = companyService.searchCompanies(q);
-
-        return ResponseEntity.ok(companies);
+        return ResponseEntity.ok(
+                companyService.searchCompanies(q)
+        );
     }
 
-    // 5. Get companies by country
+    // Get companies by country
     @GetMapping("/country/{countryCode}")
-    public ResponseEntity<List<Company>> getCompaniesByCountry(
+    public ResponseEntity<List<CompanyResponse>> getCompaniesByCountry(
             @PathVariable String countryCode) {
 
-        List<Company> companies =
-                companyService.getCompaniesByCountry(countryCode);
-
-        return ResponseEntity.ok(companies);
+        return ResponseEntity.ok(
+                companyService.getCompaniesByCountry(countryCode)
+        );
     }
 
-    // 6. Get companies by sector
+    // Get companies by sector
     @GetMapping("/sector/{sector}")
-    public ResponseEntity<List<Company>> getCompaniesBySector(
+    public ResponseEntity<List<CompanyResponse>> getCompaniesBySector(
             @PathVariable String sector) {
 
-        List<Company> companies =
-                companyService.getCompaniesBySector(sector);
-
-        return ResponseEntity.ok(companies);
+        return ResponseEntity.ok(
+                companyService.getCompaniesBySector(sector)
+        );
     }
 
-    // 7. Update a company
+    // Update company
     @PutMapping("/{id}")
-    public ResponseEntity<Company> updateCompany(
+    public ResponseEntity<CompanyResponse> updateCompany(
             @PathVariable UUID id,
-            @RequestBody Company company) {
+            @Valid @RequestBody CompanyRequest request) {
 
-        Company updatedCompany =
-                companyService.updateCompany(id, company);
-
-        return ResponseEntity.ok(updatedCompany);
+        return ResponseEntity.ok(
+                companyService.updateCompany(id, request)
+        );
     }
 
-    // 8. Delete a company
+    // Delete company
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCompany(
             @PathVariable UUID id) {
