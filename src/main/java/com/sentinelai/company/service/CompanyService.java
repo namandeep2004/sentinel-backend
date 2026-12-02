@@ -20,7 +20,7 @@ public class CompanyService {
     }
 
     // create company
-    Company createCompany(Company company){
+    public Company createCompany(Company company){
         return companyRepository.save(company);
     }
 
